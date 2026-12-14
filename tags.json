@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "id": "widez",
+  "kind": "effect",
+  "style": "utility",
+  "family": "Mod",
+  "tags": ["stereo-width", "bbd", "chorus", "pedal-style", "circuit-bent"],
+  "clap": ["audio-effect", "chorus", "utility", "stereo"],
+  "vst3": "Fx|Spatial|Modulation"
+}
