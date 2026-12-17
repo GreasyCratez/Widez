@@ -14,7 +14,7 @@ Every number below that the sources do not give is **our reading**.
 - Mid M = (L+R)/2 and side S = (L-R)/2. M feeds two delay lines (A and B); their delay times are swung by one triangle
   LFO in antiphase (A = base + swing, B = base - swing). Cubic (Hermite) read; no per-sample transcendentals.
 - Each line gets a touch of compander softness (x * (1 - 0.09 x^2)) and a one-pole low-pass: the BBD's bandwidth.
-  Pedal voicing 8.5 kHz, Rack 11 kHz (our reading).
+  Pedal voicing 8.5 kHz, Rack 15 kHz (0.1.4) (our reading).
 - wet = K * MIX * (A - B): the two lines into the two outputs with opposite polarity (our reading of the pedal's
   mixing). It is added to the **side only**, so the mono sum of the output is the mid signal untouched: the dimension
   cannot comb in mono (measured: 0.00 dB deviation, every 1/3 octave, every mode). The real pedal's own mono sum combs
@@ -37,7 +37,7 @@ Every number below that the sources do not give is **our reading**.
 
 Base delays: Pedal 2.0 / 3.1 ms, Rack 2.6 / 4.0 ms (the 1979 studio rack unit, our reading: a little slower, a little
 shallower, brighter). Measured on a mono noise source (`tests/dsp_test.cpp`): L/R correlation Pedal 0.69 / 0.54 / 0.40 /
-0.26, Rack 0.69 / 0.53 / 0.37 / 0.22; mono-sum deviation 0.00 dB.
+0.26, Rack 0.83 / 0.73 / 0.62 / 0.51 (0.1.4); mono-sum deviation 0.00 dB.
 
 ## The face (tools/make_skin.py)
 

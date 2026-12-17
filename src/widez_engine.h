@@ -65,8 +65,11 @@ inline const Voice& voice(int v)
 {
     static const Voice pedal = { { 0.28f, 0.42f, 0.60f, 0.85f }, { 0.22f, 0.38f, 0.58f, 0.84f }, { 0.45f, 0.58f, 0.70f, 0.82f },
                                  2.0f, 3.1f, 8500.0f };
-    static const Voice rack = { { 0.38f, 0.56f, 0.76f, 1.10f }, { 0.20f, 0.32f, 0.48f, 0.70f }, { 0.42f, 0.54f, 0.66f, 0.78f },
-                                2.6f, 4.0f, 11000.0f };
+    // Rack (the 1979 studio unit, our reading): clearly slower, shallower and more open than the pedal: ~0.6x rate,
+    // ~0.6x swing, ~0.65x wet gain (a subtler, more even widening), longer base delays, 15 kHz bandwidth against the
+    // pedal's 8.5 kHz BBD. The mono sum is untouched either way, so the level stays matched.
+    static const Voice rack = { { 0.23f, 0.34f, 0.46f, 0.66f }, { 0.13f, 0.21f, 0.31f, 0.45f }, { 0.27f, 0.35f, 0.43f, 0.51f },
+                                3.2f, 5.2f, 15000.0f };
     return v ? rack : pedal;
 }
 

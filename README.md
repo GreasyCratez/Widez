@@ -71,7 +71,7 @@ widens the sound with no touch.
 
 See `docs/DESIGN.md`. Measured offline by `tests/dsp_test.cpp` (all pass): bypass bit-exact; Bend Off bit-identical; a
 flat M/S section with Mix 0 is transparent; L/R correlation on a mono source Pedal 0.69 / 0.54 / 0.40 / 0.26 and Rack
-0.69 / 0.53 / 0.37 / 0.22 for modes 1..4; mono-sum deviation 0.00 dB in every 1/3 octave; Width 0 % is mono, 200 %
+0.83 / 0.73 / 0.62 / 0.51 for modes 1..4; mono-sum deviation 0.00 dB in every 1/3 octave; Width 0 % is mono, 200 %
 doubles the side; Bass Mono removes a low side signal; no clicks switching on and off; every program finite; 20 s of
 random settings and block sizes stay bounded.
 
@@ -129,6 +129,7 @@ Sedgwick Ave (OFL) are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.1.4** (2026-12-16): VOICE Rack vs Pedal was nearly inaudible (width 0.901 vs 0.909). Rack is now clearly slower, shallower and brighter (about 0.6x rate and swing, 0.65x wet gain, longer delays, 15 kHz bandwidth). The mono sum is unchanged, so levels stay matched. Built and tested offline; tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-17.
 * **0.1.3** (2026-12-14): Skin only: the pedal pad now carries the Greasy.wtf mark in place of the old crate icon and GREASYCRATEZ lettering. No parameter, Q-Link or sound change.
 * **0.1.2** (2026-12-13): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.
 * **0.1.1** (2026-12-10): Skin only: the face redrawn as lit hardware (castings, chamfered keys, chips, drawn
