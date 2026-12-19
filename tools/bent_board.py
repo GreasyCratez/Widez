@@ -838,7 +838,8 @@ def seg_button(text, on, w, h, panel):
     im = Image.new("RGBA", (w * SS, h * SS), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
     fill = RED if on else (50, 50, 54)
-    d.rounded_rectangle([0, 0, w * SS - 1, h * SS - 1], radius=5 * SS, fill=fill + (255,))
+    pad = max(0, h - 40) * SS // 2                  # drawn 40 px tall; the rest of h is touch area (48 px minimum)
+    d.rounded_rectangle([0, pad, w * SS - 1, h * SS - 1 - pad], radius=5 * SS, fill=fill + (255,))
     f = ImageFont.truetype(os.path.join(SYS_FONTS, "bahnschrift.ttf"), int(19 * SS)) if len(text) < 8 else \
         ImageFont.truetype(os.path.join(SYS_FONTS, "bahnschrift.ttf"), int(15 * SS))
     d.text((w * SS / 2, h * SS / 2), text, font=f, fill=(250, 248, 244, 255) if on else (214, 214, 214, 255), anchor="mm")
@@ -896,7 +897,7 @@ def control_layout(ctl, row, col):
         sw = (w - 28 - gap * (n - 1)) // n
         out = []
         for k, t in enumerate(ctl["options"]):
-            out.append(dict(kind="bseg", param=ctl["param"], idx=k, n=n, x=x + 14 + k * (sw + gap), y=y + 58, w=sw, h=40,
+            out.append(dict(kind="bseg", param=ctl["param"], idx=k, n=n, x=x + 14 + k * (sw + gap), y=y + 54, w=sw, h=48,
                             text=t, img="bend_seg_%s_%d" % (ctl["param"].lower().replace(" ", "_"), k)))
         return out
     if kind == "toggle":

@@ -7,7 +7,7 @@ deep without a wobble you can hear as vibrato. Four modes (the pedal's four butt
 plus a mid / side utility (width, mid, side, side tone, bass mono, mix, mono check) and a BENT page of circuit bends.
 The dimension is added to the side only, so the mono sum of the output is the mid signal untouched.
 
-- uid `Widz`, version 0.1.1, effect (stereo in / stereo out), BENT rev GC-69 (glacier-blue board, a hammerhead in the
+- uid `Widz`, version 0.2.0, effect (stereo in / stereo out), BENT rev GC-69 (glacier-blue board, a hammerhead in the
   copper).
 - Needs MPC OS 3.10.1 or later with External Plugin Support on (Preferences > Enhancements (Beta)). On the MPC Sample
   it runs as Knob FX (see below). Effects only: there is no MIDI in or out.
@@ -96,16 +96,17 @@ Nothing is allocated, locked, logged or read from disk in `process()`; no thread
 
 ## Look
 
-0.1.1 (skin only): the face follows the real pedal's straight-on photo and is drawn as lit hardware. A satin
-pale-lilac compact enclosure in two castings with rounded, lit edges, a rolled shoulder and paint chipped to the metal
-in a few places; the black panel with four numbered cream push keys (chamfered, speckled; the selected one is pushed
-in and its number box lights up), the CHECK lamp, the MODE SELECTOR bar, OUTPUT B / OUTPUT A / INPUT legends, jack
-nuts and the rubber pad. Ours: the wordmark reads "Widez" in letterforms drawn for it, "WZ-2" where the model code
-sits, and our crate and GREASYCRATEZ are a raised moulding in the rubber where the maker's logo sits. The deck on the
-right is ours and labelled so. (0.1.0 had a hammerhead for the dot of the i; it read as a glitch at screen size, so
-the shark now lives on the BENT page only.)
+0.2.0 (skin only): the same pedal as a 3D object, path-traced, standing on a butcher-block desk. A satin pale-lilac
+compact enclosure in two castings with rolled edges and paint chipped to the metal in a few places; the black panel
+with four numbered cream push keys standing in real slots (the selected one is pushed in and its number box lights
+up), the CHECK lamp, the MODE SELECTOR bar, OUTPUT B / OUTPUT A / INPUT legends, side jacks, the thumbscrew and the
+raised rubber pad with the Greasy.wtf mark moulded in it where the maker's logo sits on the real pedal. "Widez" is in
+letterforms drawn for it, "WZ-2" where the model code sits. The deck beside it is ours and labelled so; it lies on the
+desk and its knobs are rendered ones with an engraved white line.
 
 ## Status
+
+0.2.0 (skin only): built and tested offline (build_all clean, validator 0 errors / 0 warnings, host_sim PASS); tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19.
 
 0.1.1: a skin-only pass (2026-12-10); built and tested offline; not installed on any MPC; not seen on the MPC screen;
 not heard on hardware. (python tools/build_all.py: DSP tests, validator 0 errors / 0 warnings, native + arm32 + arm64,
@@ -129,6 +130,7 @@ Sedgwick Ave (OFL) are used for the skin art (licences in tools/fonts).
 
 ## Changes
 
+* **0.2.0** (2026-12-18): Skin only: a new 3D pedal skin (a rendered pedal with real keys and pad, on a butcher-block desk with the deck beside it), larger value text, 48 px touch areas for the mode keys and the BENT Chip switch. No parameter, Q-Link or sound change. Built and tested offline; tested on the MPC Key 61 (MPC OS 3.11.0.12), 2026-12-19.
 * **0.1.4** (2026-12-16): VOICE Rack vs Pedal was nearly inaudible (width 0.901 vs 0.909). Rack is now clearly slower, shallower and brighter (about 0.6x rate and swing, 0.65x wet gain, longer delays, 15 kHz bandwidth). The mono sum is unchanged, so levels stay matched. Built and tested offline; tested on the MPC Key 61 (MPC OS 3.11.0.12) on 2026-12-17.
 * **0.1.3** (2026-12-14): Skin only: the pedal pad now carries the Greasy.wtf mark in place of the old crate icon and GREASYCRATEZ lettering. No parameter, Q-Link or sound change.
 * **0.1.2** (2026-12-13): picking a preset in the MPC's PRESET menu now moves the knobs on the screen to the preset's values. Before, the sound changed but the knobs kept showing the old settings. Sound and parameters unchanged.

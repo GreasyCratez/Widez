@@ -36,9 +36,12 @@ def main():
     build = [sys.executable, os.path.join(SDK, "tools", "build.py"), PROJ]
     shutil.rmtree(os.path.join(PROJ, "skins"), ignore_errors=True)
     step("native build (parameter list for the skin)", build + ["--target", "native"])
-    step("skin: pedal face + outboard column, BENT page",
+    step("skin: pedal plate, deck, BENT page",
          [sys.executable, os.path.join(HERE, "make_skin.py"), os.path.join(PROJ, "build", "params.json"),
           os.path.join(PROJ, "skins"), "--preview", os.path.join(PROJ, "docs", "skin-preview")])
+    logo = os.path.join(PROJ, "..", "GreasyCratez-Handbook", "tools", "logo_check.py")
+    if os.path.isfile(logo):   # the family logo is the Greasy.wtf mark, never typed text
+        step("logo: the Greasy.wtf mark, no text logo (handbook tools/logo_check.py)", [sys.executable, logo, PROJ])
     step("LED glow: status LEDs read at a glance (led_glow.py)",
          [sys.executable, os.path.join(HERE, "led_glow.py"), os.path.join(PROJ, "skins"),
           "--preview", os.path.join(PROJ, "docs", "skin-preview"),

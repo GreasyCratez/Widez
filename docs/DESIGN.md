@@ -39,6 +39,30 @@ Base delays: Pedal 2.0 / 3.1 ms, Rack 2.6 / 4.0 ms (the 1979 studio rack unit, o
 shallower, brighter). Measured on a mono noise source (`tests/dsp_test.cpp`): L/R correlation Pedal 0.69 / 0.54 / 0.40 /
 0.26, Rack 0.83 / 0.73 / 0.62 / 0.51 (0.1.4); mono-sum deviation 0.00 dB.
 
+## 3D face (0.2.0, 2026-12-18, skin only)
+
+The same face made 3D (handbook pedal-3d-process.md and desk-and-margins.md, the Prismz route; Slicez is the sister
+pedal). `tools/face_geom.py` holds the positions (the 0.1.x face units, 344 x 590), `face_paint.py` paints the flat
+print, chip metal mask and relief, `render_pedal.py` bakes `chassis/desk.png`, `pedal.png` + `anchors.json` and
+`pedal_down.png` (keys pushed in, number boxes lit; the touch keys are cut from the two renders), `render_deck.py` the
+deck knob. `build_all.py` never calls Blender. To re-bake, from the plugin folder:
+`python tools/face_paint.py`, `python tools/desk_wood.py --out build/desk`, then
+`blender -b -P tools/render_pedal.py -- --desk`, `-- ` (nothing), `-- --down`, and
+`blender -b -P tools/render_deck.py`.
+
+| Part | 0.1.x (2D) | 0.2.0 |
+|---|---|---|
+| Enclosure | Height-map shading | Two bevelled castings, the lower one standing higher; print on the tops, chips as bare metal |
+| Keys | Drawn chamfer | Rounded blocks in slots cut into the panel; the selected one sits low, its box lit |
+| Pad | Drawn moulding | Gridded top displaced by the relief: raised lip and Greasy.wtf mark with real shadows |
+| Jacks, lamp, thumbscrew | Flat blocks | Turned parts: chrome jack, two dark knurled studs, lamp bezel, knurled screw |
+| Deck knobs | Drawn cap (C-rated) | Rendered knurled knob, lilac ring, engraved line (`knob_indent_line.py`) |
+| Backdrop | Grey gradient | Butcher-block desk (`desk_wood.py`), 26 px margins, the deck lying on it |
+
+Also: value text 19 -> 22 px, mode keys 44 -> 48 px wide, BENT Chip buttons 40 -> 48 px touch height (drawn as before).
+Parameters, DSP and Q-Links are unchanged. The sections below on the 2D face describe 0.1.x. Not installed; not seen on
+an MPC.
+
 ## The face (tools/make_skin.py)
 
 Reference: `briefs/Widez-ref/photo_front.jpg` (straight-on, a worn unit). Body measured about 0.60 : 1 (ours 0.58 so the
